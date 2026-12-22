@@ -1,35 +1,80 @@
 # Functional.Benchmark 🚀
 
-A simple C# class for benchmarking asynchronous and synchronous functions with a focus on functional programming.
+Measure how long synchronous and asynchronous operations take, without cluttering your code with stopwatches.
+The operation keeps its return value, and the elapsed time is reported even when the operation throws.
 
-## Overview 📊
+## Installation 🚀
 
-The FunctionalBenchmark class provides methods for benchmarking asynchronous and synchronous functions using the ValueStopwatch utility.
+```shell
+dotnet add package Functional.Benchmark
+```
 
 ## Usage 💡
 
-Simply instantiate the FunctionalBenchmark class and use the provided methods for benchmarking your functions and actions.
+```csharp
+using Functional.Benchmark;
+```
+
+Create a `FunctionalBenchmark` and pass it the operation to measure:
 
 ```csharp
 var benchmark = new FunctionalBenchmark();
 
-benchmark.BenchmarkAsync(async () => await YourAsyncFunction(), stopwatch => YourSyncStopwatchAction(stopwatch));
-benchmark.Benchmark(() => YourSyncFunction(), stopwatch => YourSyncStopwatchAction(stopwatch));
-// ... and more
+// Asynchronous: the elapsed time is passed to a delegate
+var user = await benchmark.BenchmarkAsync(
+    () => GetUserAsync(),
+    stopwatch => Console.WriteLine($"Took {stopwatch.GetElapsedTime().TotalMilliseconds} ms"));
 
-// You also can inject in your dependencies
-services.AddSingleton<IFunctionalBenchmark, FunctionalBenchmark>()
+// Synchronous, with a delegate
+var total = benchmark.Benchmark(
+    () => CalculateTotal(),
+    stopwatch => Console.WriteLine($"Took {stopwatch.GetElapsedTime().TotalMilliseconds} ms"));
 
-public static readonly IFunctionalBenchmark _functionalBenchmark;
-// Use in your class
-public MyClass(IFunctionalBenchmark functionalBenchmark)
+// Synchronous, with an out parameter
+benchmark.Benchmark(() => DoWork(), out var elapsed);
+Console.WriteLine($"Took {elapsed.GetElapsedTime().TotalMilliseconds} ms");
+```
+
+The stopwatch keeps running after the operation ends, so call `GetElapsedTime()` as soon as you receive it.
+
+| Method | Operation | Elapsed time is passed to |
+|---|---|---|
+| `BenchmarkAsync` | `Func<Task>` or `Func<Task<T>>` | `Action<ValueStopwatch>` or `Func<ValueStopwatch, Task>` |
+| `Benchmark` | `Action` or `Func<T>` | `Action<ValueStopwatch>` or `out ValueStopwatch` |
+
+### Dependency injection
+
+`FunctionalBenchmark` has no state, so you can register it as a singleton:
+
+```csharp
+services.AddSingleton<IFunctionalBenchmark, FunctionalBenchmark>();
+```
+
+```csharp
+public class MyService
 {
-    _functionalBenchmark = functionalBenchmark;
-}
+    private readonly IFunctionalBenchmark _benchmark;
+    private readonly ILogger<MyService> _logger;
 
-public async Task DoSomenthingAsync()
-{
-    await _functionalBenchmark.BenchmarkAsync(async () => await YourAsyncFunction(), 
-        stopwatch => _logger.LogInformation($"TimeElapsed: {ElapsedTime}", stopwatch.GetElapsedTime().Milleseconds));
+    public MyService(IFunctionalBenchmark benchmark, ILogger<MyService> logger)
+    {
+        _benchmark = benchmark;
+        _logger = logger;
+    }
+
+    public Task DoSomethingAsync() =>
+        _benchmark.BenchmarkAsync(
+            () => Task.Delay(100),
+            stopwatch => _logger.LogInformation("Elapsed: {ElapsedMs} ms", stopwatch.GetElapsedTime().TotalMilliseconds));
 }
 ```
+
+## Compatibility 🧩
+
+The package targets .NET Standard 2.1, so it works with .NET Core 3.0 and later, including all current .NET versions. It has no runtime dependencies.
+
+The extension methods are written with the C# 14 `extension` block syntax. The compiler still emits regular extension methods, so you can call them from projects that use an older C# version. Only building this repository requires the .NET 10 SDK or later.
+
+## Feedback 💬
+
+The source code is on [GitHub](https://github.com/ricardotondello/Functional.Benchmark). Found a bug or have an idea? Please [open an issue](https://github.com/ricardotondello/Functional.Benchmark/issues).
