@@ -5,13 +5,19 @@
         <Nullable>enable</Nullable>
         <LangVersion>default</LangVersion>
         <Copyright>Ricardo Tondello</Copyright>
-        <Description>Provides functionality to perform and measure benchmarks in C#. The class contains methods to benchmark both synchronous and asynchronous operations.</Description>
+        <Description>Measures how long synchronous and asynchronous operations take in C#. The operation keeps its return value, and the elapsed time is passed to a delegate or an out parameter.</Description>
         <RepositoryUrl>https://github.com/ricardotondello/Functional.Benchmark</RepositoryUrl>
         <Title>Functional.Benchmark</Title>
         <PackageReadmeFile>NuGet.md</PackageReadmeFile>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <Authors>Ricardo Tondello</Authors>
         <PackageIcon>rt.png</PackageIcon>
+        <PackageProjectUrl>https://github.com/ricardotondello/Functional.Benchmark</PackageProjectUrl>
+        <PackageTags>benchmark;stopwatch;timing;elapsed-time;performance;functional;async</PackageTags>
+
+        <!-- Ship the XML documentation so that IntelliSense shows it -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
         <RootNamespace>Functional.Benchmark</RootNamespace>
         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
         <!-- Enable symbols for debugging -->
