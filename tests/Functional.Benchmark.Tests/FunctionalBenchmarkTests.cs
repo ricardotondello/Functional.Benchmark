@@ -1,4 +1,4 @@
-namespace Functional.BenchmarkTests;
+namespace Functional.Benchmark.Tests;
 
 public class FunctionalBenchmarkTests
 {
