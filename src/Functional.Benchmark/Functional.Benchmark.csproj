@@ -3,7 +3,7 @@
     <PropertyGroup>
         <TargetFramework>netstandard2.1</TargetFramework>
         <Nullable>enable</Nullable>
-        <LangVersion>default</LangVersion>
+        <LangVersion>14.0</LangVersion>
         <Copyright>Ricardo Tondello</Copyright>
         <Description>Measures how long synchronous and asynchronous operations take in C#. The operation keeps its return value, and the elapsed time is passed to a delegate or an out parameter.</Description>
         <RepositoryUrl>https://github.com/ricardotondello/Functional.Benchmark</RepositoryUrl>

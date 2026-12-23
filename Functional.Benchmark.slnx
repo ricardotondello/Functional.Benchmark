@@ -3,6 +3,6 @@
     <Project Path="src/Functional.Benchmark/Functional.Benchmark.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Functional.BenchmarkTests/Functional.BenchmarkTests.csproj" />
+    <Project Path="tests/Functional.Benchmark.Tests/Functional.Benchmark.Tests.csproj" />
   </Folder>
 </Solution>
